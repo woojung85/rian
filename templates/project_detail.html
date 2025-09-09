@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ p.name }} 상세</h1>
+<p>공사종류: {{ p.type }} / 견적: {{ p.amount }} / 입금: {{ p.paid }} / 미수금: {{ p.balance }}</p>
+
+<h3>자재</h3>
+<form method="post" action="{{ url_for('add_material', pid=p.id) }}" class="row g-2">
+  <div class="col"><input class="form-control" name="name" placeholder="자재명"></div>
+  <div class="col"><input class="form-control" name="quantity" type="number" placeholder="수량"></div>
+  <div class="col"><input class="form-control" name="price" type="number" placeholder="단가"></div>
+  <div class="col"><button class="btn btn-sm btn-primary">추가</button></div>
+</form>
+<ul>
+{% for m in p.materials %}
+<li>{{ m.name }} ({{ m.quantity }}개 x {{ m.price }} = {{ m.price*m.quantity }}원)</li>
+{% endfor %}
+</ul>
+
+<h3>체크리스트</h3>
+<ul>
+{% for c in p.checklists %}
+<li><a href="{{ url_for('toggle_check', cid=c.id) }}">[{{ "✔" if c.done else " " }}]</a> {{ c.item }}</li>
+{% endfor %}
+</ul>
+
+<h3>사진 업로드</h3>
+<form method="post" enctype="multipart/form-data" action="{{ url_for('upload_photo', pid=p.id) }}">
+  <input type="file" name="photo">
+  <select name="category"><option value="before">전</option><option value="after">후</option></select>
+  <button class="btn btn-sm btn-primary">업로드</button>
+</form>
+<div class="row mt-2">
+{% for ph in p.photos %}
+  <div class="col-3">
+    <img src="{{ url_for('static', filename='uploads/'+ph.filename) }}" class="img-fluid">
+    <div>{{ ph.category }}</div>
+  </div>
+{% endfor %}
+</div>
+
+<h3>PDF</h3>
+<a class="btn btn-success" href="{{ url_for('project_pdf', pid=p.id) }}">PDF 다운로드</a>
+{% endblock %}
