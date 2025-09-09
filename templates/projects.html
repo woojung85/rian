@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>프로젝트</h1>
+<form method="get" class="inline-form">
+  <input type="text" name="q" value="{{ q }}" placeholder="프로젝트/고객/주소 검색">
+  <button type="submit">검색</button>
+  <a class="btn" href="{{ url_for('project_new') }}">+ 새 프로젝트</a>
+</form>
+<table class="table">
+  <thead>
+    <tr>
+      <th>이름</th><th>고객</th><th>유형</th><th>상태</th><th>견적</th><th>자재비</th><th>마진</th><th>마감</th><th>관리</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in items %}
+    <tr>
+      <td>{{ p.name }}</td>
+      <td>{{ p.client }}</td>
+      <td>{{ p.type }}</td>
+      <td>{{ p.status }}</td>
+      <td>{{ "{:,.0f}".format(p.estimate or 0) }}</td>
+      <td>{{ "{:,.0f}".format(p.material_cost or 0) }}</td>
+      <td>{{ "{:,.0f}".format(p.margin or 0) }}</td>
+      <td>{{ p.due_date or "-" }}</td>
+      <td class="nowrap">
+        <a href="{{ url_for('project_edit', pid=p.id) }}">수정</a>
+        <a href="{{ url_for('materials', pid=p.id) }}">자재</a>
+        <form method="post" action="{{ url_for('project_delete', pid=p.id) }}" style="display:inline" onsubmit="return confirm('삭제할까요?');">
+          <button type="submit" class="link danger">삭제</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

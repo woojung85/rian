@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>전기공사 미니 ERP</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <nav class="nav">
+      <div class="brand"><a href="{{ url_for('index') }}">⚡ 전기공사 미니 ERP</a></div>
+      {% if session.get('authed') %}
+      <div class="links">
+        <a href="{{ url_for('projects') }}">프로젝트</a>
+        <a href="{{ url_for('logout') }}">로그아웃</a>
+      </div>
+      {% endif %}
+    </nav>
+    <main class="container">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="flash">
+          {% for category, message in messages %}
+            <div class="alert {{category}}">{{ message }}</div>
+          {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>

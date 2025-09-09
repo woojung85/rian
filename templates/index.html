@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>대시보드</h1>
+<div class="grid">
+  <div class="kpi">프로젝트 수<br><span>{{ total_projects }}</span></div>
+  <div class="kpi">총 견적<br><span>{{ "{:,.0f}".format(total_estimate) }}원</span></div>
+  <div class="kpi">누적 입금<br><span>{{ "{:,.0f}".format(total_received) }}원</span></div>
+  <div class="kpi">자재 총액<br><span>{{ "{:,.0f}".format(total_materials) }}원</span></div>
+</div>
+<div class="actions">
+  <a class="btn" href="{{ url_for('project_new') }}">+ 새 프로젝트</a>
+  <a class="btn outline" href="{{ url_for('projects') }}">프로젝트 목록</a>
+</div>
+{% endblock %}
