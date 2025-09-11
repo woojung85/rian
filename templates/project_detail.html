@@ -1,9 +1,22 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>{{ p.name }} 상세</h1>
-<p>공사종류: {{ p.type }} / 견적: {{ p.amount }} / 입금: {{ p.paid }} / 미수금: {{ p.balance }}</p>
-<p>고객: {{ p.customer.name if p.customer else '' }}</p>
-
-<h3>PDF</h3>
-<a class="btn btn-success" href="{{ url_for('project.project_pdf', pid=p.id) }}">PDF 다운로드</a>
+<div class="container-fluid">
+  <div class="card shadow-sm">
+    <div class="card-header bg-primary text-white">
+      <h3 class="card-title">{{ p.name }} 상세</h3>
+    </div>
+    <div class="card-body">
+      <p><b>공사종류:</b> {{ p.type }}</p>
+      <p><b>견적:</b> {{ "{:,}".format(p.amount) }} 원</p>
+      <p><b>입금:</b> {{ "{:,}".format(p.paid) }} 원</p>
+      <p><b>미수금:</b> <span class="text-danger">{{ "{:,}".format(p.balance) }} 원</span></p>
+      <p><b>고객:</b> {{ p.customer.name if p.customer else "-" }}</p>
+    </div>
+    <div class="card-footer">
+      <a class="btn btn-success" href="{{ url_for('project.project_pdf', pid=p.id) }}">
+        <i class="fas fa-file-pdf"></i> PDF 다운로드
+      </a>
+    </div>
+  </div>
+</div>
 {% endblock %}
