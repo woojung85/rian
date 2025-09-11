@@ -4,6 +4,11 @@ from models import Project, Material, Photo, Checklist, Customer
 from io import BytesIO
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+
+# 한글 폰트 등록
+pdfmetrics.registerFont(TTFont("NanumGothic", "static/fonts/NanumGothic.ttf"))
 
 project_bp = Blueprint("project", __name__)
 
@@ -44,22 +49,23 @@ def project_pdf(pid):
     buffer = BytesIO()
     c = canvas.Canvas(buffer, pagesize=A4)
     width, height = A4
-    c.setFont("Helvetica-Bold",16)
+
+    c.setFont("NanumGothic",16)
     c.drawString(50, height-50, f"견적서 - {p.name}")
-    c.setFont("Helvetica",12)
+    c.setFont("NanumGothic",12)
     if p.customer:
         c.drawString(50, height-80, f"고객: {p.customer.name} ({p.customer.phone})")
         c.drawString(50, height-100, f"주소: {p.customer.address}")
     c.drawString(50, height-120, f"공사종류: {p.type}")
-    c.drawString(50, height-140, f"견적금액: {p.amount}원")
-    c.drawString(50, height-160, f"입금액: {p.paid}원")
-    c.drawString(50, height-180, f"미수금: {p.balance}원")
+    c.drawString(50, height-140, f"견적금액: {p.amount:,} 원")
+    c.drawString(50, height-160, f"입금액: {p.paid:,} 원")
+    c.drawString(50, height-180, f"미수금: {p.balance:,} 원")
 
     y = height-220
     c.drawString(50,y,"자재 내역:")
     y -= 20
     for m in p.materials:
-        c.drawString(60,y,f"{m.name} x{m.quantity} = {m.price*m.quantity}원")
+        c.drawString(60,y,f"{m.name} x{m.quantity} = {m.price*m.quantity:,} 원")
         y -= 20
 
     c.showPage()
