@@ -1,10 +1,9 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>로그인</h1>
-<form method="post" class="card">
-  <label>비밀번호</label>
-  <input type="password" name="password" placeholder="비밀번호를 입력하세요" required>
-  <button type="submit">로그인</button>
+<form method="post">
+  <div class="mb-2"><input class="form-control" name="username" placeholder="아이디"></div>
+  <div class="mb-2"><input class="form-control" name="password" type="password" placeholder="비밀번호"></div>
+  <button class="btn btn-primary">로그인</button>
 </form>
-<p class="muted">환경변수 <code>APP_PASSWORD</code> 값과 일치해야 합니다.</p>
 {% endblock %}

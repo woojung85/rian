@@ -7,6 +7,15 @@
   <div class="mb-2"><label>견적금액 <input class="form-control" name="amount" type="number"></label></div>
   <div class="mb-2"><label>입금액 <input class="form-control" name="paid" type="number"></label></div>
   <div class="mb-2"><label>상태 <input class="form-control" name="status" value="상담"></label></div>
+  <div class="mb-2">
+    <label>고객</label>
+    <select class="form-control" name="customer_id">
+      <option value="">선택안함</option>
+      {% for c in customers %}
+      <option value="{{ c.id }}">{{ c.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
   <button class="btn btn-primary">저장</button>
 </form>
 {% endblock %}
